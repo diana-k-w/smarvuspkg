@@ -8,6 +8,15 @@
 \description{
 The goal of smarvuspkg is for use in teaching and research.
 }
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://github.com/diana-k-w/smarvuspkg}
+  \item \url{https://diana-k-w.github.io/smarvuspkg/}
+  \item Report bugs at \url{https://github.com/diana-k-w/smarvuspkg/issues}
+}
+
+}
 \author{
 \strong{Maintainer}: Jenny Terry \email{Jenny.Terry@sussex.ac.uk} (\href{https://orcid.org/0000-0002-7523-5539}{ORCID})
 

@@ -35,5 +35,5 @@ Suggests:
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
 VignetteBuilder: knitr
-URL: https://github.com/diana-k-w/smarvuspkg
+URL: https://github.com/diana-k-w/smarvuspkg, https://diana-k-w.github.io/smarvuspkg/
 BugReports: https://github.com/diana-k-w/smarvuspkg/issues

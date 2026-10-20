@@ -25,7 +25,7 @@ The goal of smarvuspkg is to access the SMARVUS dataset for research and teachin
 You can install the development version of smarvuspkg like so:
 
 ``` {r, eval = FALSE}
-devtools::install_github("psyteachr/demopkg")
+devtools::install_github("diana-k-w/smarvuspkg")
 ```
 
 
