@@ -1,0 +1,37 @@
+Package: smarvuspkg
+Date: 2026-09-21
+Title: Smarvus Package
+Version: 0.0.0.9000
+Authors@R: c(
+    person(given = "Jenny",
+           family = "Terry",
+           role = c("aut", "cre"),
+           email = "Jenny.Terry@sussex.ac.uk",
+           comment = c(ORCID = "0000-0002-7523-5539")),
+    person(given = "Diana",
+           family = "Kablukova",
+           role = c("aut"),
+           email = "person@gmail.com",
+           comment = c(ORCID = "0000-0000-0000-000X")))
+Description: Provides easy access to the SMARVUS dataset within R for use in research and teaching.
+License: CC BY 4.0
+Config/roxygen2/version: 8.1.0
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Depends: 
+    R (>= 3.5)
+LazyData: true
+Imports: 
+    car,
+    ggplot2,
+    glue,
+    graphics,
+    knitr,
+    robustbase,
+    stats
+Suggests: 
+    dplyr,
+    rmarkdown,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+VignetteBuilder: knitr

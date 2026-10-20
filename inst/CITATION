@@ -1,0 +1,18 @@
+citHeader("To cite smarvuspkg in publications use:")
+
+title <- "{smarvuspkg}: Smarvus Package from {Terry & Kablukova} (2026)"
+url <- "..."
+year <- sub("-.*", "", meta$Date)
+note <- sprintf("R package version %s", meta$Version)
+
+bibentry(
+bibtype = "Manual",
+title = title,
+author = c(person("Jenny", "{Terry}"), person("Diana", "{Kablukova}")),
+year = year,
+note = note,
+url = url,
+textVersion = paste0(
+"Terry J & Kabluova D, (", year, "). smarvuspkg: Smarvus Package from {Terry & Kablukova} (2026). ", note, ". ", url
+  )
+)

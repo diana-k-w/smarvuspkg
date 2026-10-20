@@ -1,0 +1,65 @@
+---
+title: "Smarvuspkg Overview"
+output: 
+  rmarkdown::html_vignette:
+    code_folding: show
+    toc: true
+vignette: >
+  %\VignetteIndexEntry{smarvuspkg}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup, echo = FALSE}
+library(smarvuspkg)
+library(dplyr)
+```
+
+## Data
+
+### SMARVUS
+
+Survey of statistics students covering anxiety, self-efficacy, persistence, the Cognitive Reflection Test, demographics, and mathematics and statistics education from Terry et al. (2023). Data are from 12,570 participants. Original data are from <https://osf.io/mhg94/>.
+
+### Missing values
+
+The data has two kinds of missing answer:
+
+- **`NA`** (blank): the respondent was asked the question but didn't answer it. 
+- **"Not Administered"**: the respondent was never shown the question. 
+
+These mean different things, so check which one you have before deciding how to handle them. 
+
+### Example Use
+
+Data Cleaning
+
+```{r}
+clean_smarvus <- smarvus |>
+filter_valid() |>
+  reverse_score(c("Q16.1_2", "Q16.1_3", "Q16.1_4", "Q16.1_5", "Q16.1_7"), min = 1, max = 5)
+```
+
+Statistical Test & APA Formatter
+
+```{r}
+test_results <- smarvus |>
+  test_anova("Q7.1_1", "degree_year")
+
+apa_anova(smarvus, "Q7.1_1", "degree_year", dv = "item Q7.1_1")
+```
+
+Plots
+
+```{r}
+smarvus |>
+  plot_likert("Q7.1_1", group = "degree_major", percent = TRUE)
+```
+
