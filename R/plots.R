@@ -234,3 +234,48 @@ plot_interaction <- function(data, var, factor1, factor2) {
     ggplot2::stat_summary(fun = mean, geom ="line", na.rm = TRUE) +
     ggplot2::labs(x = factor1, y = paste("Mean of", var), colour = factor2)
 }
+
+#' Clean theme for smarvuspkg plots
+#'
+#' A simple, minimal ggplot2 theme used by the plot functions in this package. You can also add it to your own ggplot2 plots to give them the same look.
+#'
+#' @param base_size Base text size for the plot. Default is 12.
+#'
+#' @returns A ggplot2 theme object. to be added to a plot with `+`.
+#' @export
+#'
+#' @examples
+#' ggplot2::ggplot(mtcars, ggplot2::aes(x = wt, y = mpg)) +
+#'   ggplot2::geom_point() +
+#'   theme_smarvus()
+theme_smarvus <- function(base_size = 12) {
+  ggplot2::theme_minimal(base_size = base_size) +
+    ggplot2::theme(
+      panel.grid.minor = ggplot2::element_blank(),
+      plot.title = ggplot2::element_text(face = "bold"),
+      legend.position = "bottom"
+    )
+}
+
+#' APA-style theme for plots
+#'
+#' A plain black and white ggplot2 theme that follows APA figure guidelines: no gridlines, black axis lines, and a sans-serif font. Titles are left out because APA puts the figure number and title above the figure, in the caption of your document. Add it to your own ggplot2 plots with `+`.
+#'
+#' @param base_size Base text size for the plot. Default is 12.
+#'
+#' @returns A ggplot2 theme object
+#' @export
+#'
+#' @examples
+#' ggplot2::ggplot(mtcars, ggplot2::aes(x = wt, y = mpg)) +
+#'   ggplot2::geom_point() +
+#'   theme_apa()
+theme_apa <- function(base_size = 12) {
+  ggplot2::theme_classic(base_size = base_size, base_family = "sans") +
+    ggplot2::theme(
+      axis.line = ggplot2::element_line(colour = "black"),
+      axis.text = ggplot2::element_text(colour = "black"),
+      panel.grid = ggplot2::element_blank(),
+      legend.position = "right"
+    )
+}

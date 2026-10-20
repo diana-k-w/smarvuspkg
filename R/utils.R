@@ -98,7 +98,9 @@ find_columns <- function(data, keyword) {
 reverse_score <- function(data, items, min = 1, max = 5) {
   for (item in items) {
     values <- suppressWarnings(as.numeric(data[[item]]))
+    new_name <- paste0(item, "_r")
     data[[paste0(item, "_r")]] <- (min + max) - values
+    data <- move_after(data, new_name, item)
   }
   data
 }
@@ -144,6 +146,21 @@ label_likert <- function(data, items, labels) {
     data[[paste0(item, "_label")]] <- factor(values,
                                              levels = seq_along(labels),
                                              labels = labels)
+    data <- move_after(data, paste0(item, "_label"), item)
   }
   data
+}
+
+#' Move a column so it sits right after another column
+#'
+#' @param data A data frame.
+#' @param new Name of the column to move.
+#' @param after Name of the original column.
+#'
+#' @returns The data frame with one new `_label` column per item directly after the original column.
+move_after <- function(data, new, after) {
+  cols <- names(data)
+  cols <- cols[cols != new]
+  cols <- append(cols, new, after = match(after, cols))
+  data[cols]
 }

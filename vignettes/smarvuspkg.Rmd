@@ -56,10 +56,12 @@ test_results <- smarvus |>
 apa_anova(smarvus, "Q7.1_1", "degree_year", dv = "item Q7.1_1")
 ```
 
-Plots
+Plots & APA Formatter
 
 ```{r}
 smarvus |>
-  plot_likert("Q7.1_1", group = "degree_major", percent = TRUE)
+  plot_likert("Q7.1_1", group = "degree_major", percent = TRUE) +
+  ggplot2::scale_fill_grey() +
+  theme_apa()
 ```
 
