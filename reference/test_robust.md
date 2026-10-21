@@ -1,7 +1,7 @@
 # Robust linear regression
 
 Fits a linear regression that is less affected by outliers, using
-[`robustbase::lmrob()`](https://rdrr.io/pkg/robustbase/man/lmrob.html).
+[`robustbase::lmrob()`](https://R-forge.R-project.org/R/?group_id=59/reference/lmrob.html).
 
 ## Usage
 

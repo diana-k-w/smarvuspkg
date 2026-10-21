@@ -22,5 +22,5 @@ Authors:
 - Jenny Terry <Jenny.Terry@sussex.ac.uk>
   ([ORCID](https://orcid.org/0000-0002-7523-5539))
 
-- Diana Kablukova <person@gmail.com>
+- Diana Kablukova <dianakab05@gmail.com>
   ([ORCID](https://orcid.org/0000-0000-0000-000X))
