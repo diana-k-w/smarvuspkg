@@ -11,7 +11,7 @@ Authors@R: c(
     person(given = "Diana",
            family = "Kablukova",
            role = c("aut"),
-           email = "person@gmail.com",
+           email = "dianakab05@gmail.com",
            comment = c(ORCID = "0000-0000-0000-000X")))
 Description: Provides easy access to the SMARVUS dataset within R for use in research and teaching.
 License: CC BY 4.0
