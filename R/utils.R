@@ -164,3 +164,31 @@ move_after <- function(data, new, after) {
   cols <- append(cols, new, after = match(after, cols))
   data[cols]
 }
+
+#' Calculates the mean of the chosen questions, for each participant
+#'
+#' @details
+#' Missing answers are ignored, so a participant's score is the mean of the questions they answered. A participant who answered none of them gets `NaN`.
+#' The item columns are converted to numbers in the returned data.
+#'
+#'
+#' @param data A data frame.
+#' @param items character vector of column names.
+#' @param name the new column, as a string.
+#'
+#' @returns The data with the new column added at the end.
+#' @export
+#'
+#' @examples
+#' df <- data.frame(q1 = c(5, 1), q2 = c(4, 2), q3 = c(5, 3))
+#'
+#' # A subscale: the mean of three questions
+#' df <- compute_mean(df, c("q1", "q2", "q3"), "trait_anxiety")
+#' df
+compute_mean <- function(data, items, name) {
+  for (item in items) {
+    data[[item]] <- suppressWarnings(as.numeric(data[[item]]))
+  }
+  data[[name]] <- rowMeans(data[items], na.rm = TRUE)
+  data
+}

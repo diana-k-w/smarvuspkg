@@ -36,3 +36,32 @@ summarize_by_group <- function(data, var, group) {
   names(out)[1] <- group
   out
 }
+
+#' Summary of columns
+#'
+#' Includes the type, amount of data missing, amount of different values, amount of empty text, and amount of `Not Administered` questions.
+#'
+#' @param data A data frame.
+#'
+#' @returns A data frame with one row per column.
+#' @export
+#'
+#' @examples
+#' df <- data.frame(
+#' age = c("18-25", "26-30", NA, "18-25"),
+#' score = c(4, NA, 2, 5),
+#' q1 = c("5", "3", "Not Administered", "5"),
+#' note = c("a", "", "b", "a")
+#' )
+#' column_summary(df)
+column_summary <- function(data) {
+  data.frame(
+    column = names(data),
+    type = sapply(data, function(x) class(x)[1]),
+    n_missing = sapply(data, function(x) sum(is.na(x))),
+    n_unique = sapply(data, function(x) length(unique(x[!is.na(x)]))),
+    n_blank = sapply(data, function(x) sum(x == "", na.rm = TRUE)),
+    n_not_administered = sapply(data, function(x) sum(x == "Not Administered", na.rm = TRUE)),
+    row.names = NULL
+  )
+}
