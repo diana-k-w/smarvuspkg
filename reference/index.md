@@ -28,6 +28,10 @@
   : Check a linear regression model
 - [`check_robust()`](https://diana-k-w.github.io/smarvuspkg/reference/check_robust.md)
   : Check a robust regression model
+- [`column_summary()`](https://diana-k-w.github.io/smarvuspkg/reference/column_summary.md)
+  : Summary of columns
+- [`compute_mean()`](https://diana-k-w.github.io/smarvuspkg/reference/compute_mean.md)
+  : Calculates the mean of the chosen questions, for each participant
 - [`convert_numeric()`](https://diana-k-w.github.io/smarvuspkg/reference/convert_numeric.md)
   : Convert columns to numbers
 - [`count_missing()`](https://diana-k-w.github.io/smarvuspkg/reference/count_missing.md)
