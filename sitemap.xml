@@ -31,6 +31,7 @@
 <url><loc>https://diana-k-w.github.io/smarvuspkg/reference/label_likert.html</loc></url>
 <url><loc>https://diana-k-w.github.io/smarvuspkg/reference/make_table.html</loc></url>
 <url><loc>https://diana-k-w.github.io/smarvuspkg/reference/move_after.html</loc></url>
+<url><loc>https://diana-k-w.github.io/smarvuspkg/reference/move_to_front.html</loc></url>
 <url><loc>https://diana-k-w.github.io/smarvuspkg/reference/plot_boxplot.html</loc></url>
 <url><loc>https://diana-k-w.github.io/smarvuspkg/reference/plot_counts.html</loc></url>
 <url><loc>https://diana-k-w.github.io/smarvuspkg/reference/plot_histogram.html</loc></url>
@@ -39,6 +40,7 @@
 <url><loc>https://diana-k-w.github.io/smarvuspkg/reference/plot_means.html</loc></url>
 <url><loc>https://diana-k-w.github.io/smarvuspkg/reference/plot_scatter.html</loc></url>
 <url><loc>https://diana-k-w.github.io/smarvuspkg/reference/plot_violin.html</loc></url>
+<url><loc>https://diana-k-w.github.io/smarvuspkg/reference/rename_columns.html</loc></url>
 <url><loc>https://diana-k-w.github.io/smarvuspkg/reference/reverse_score.html</loc></url>
 <url><loc>https://diana-k-w.github.io/smarvuspkg/reference/round0.html</loc></url>
 <url><loc>https://diana-k-w.github.io/smarvuspkg/reference/set_contrasts.html</loc></url>

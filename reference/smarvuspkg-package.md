@@ -8,8 +8,6 @@ Useful links:
 
 - <https://github.com/diana-k-w/smarvuspkg>
 
-- <https://diana-k-w.github.io/smarvuspkg/>
-
 - Report bugs at <https://github.com/diana-k-w/smarvuspkg/issues>
 
 ## Author

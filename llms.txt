@@ -66,6 +66,8 @@ devtools::install_github("diana-k-w/smarvuspkg")
   : Make a nicely formatted table
 - [`move_after()`](https://diana-k-w.github.io/smarvuspkg/reference/move_after.md)
   : Move a column so it sits right after another column
+- [`move_to_front()`](https://diana-k-w.github.io/smarvuspkg/reference/move_to_front.md)
+  : Move columns to the front of the data
 - [`plot_boxplot()`](https://diana-k-w.github.io/smarvuspkg/reference/plot_boxplot.md)
   : Boxplot
 - [`plot_counts()`](https://diana-k-w.github.io/smarvuspkg/reference/plot_counts.md)
@@ -82,6 +84,8 @@ devtools::install_github("diana-k-w/smarvuspkg")
   : Scatterplot
 - [`plot_violin()`](https://diana-k-w.github.io/smarvuspkg/reference/plot_violin.md)
   : Violin plot
+- [`rename_columns()`](https://diana-k-w.github.io/smarvuspkg/reference/rename_columns.md)
+  : Rename columns
 - [`reverse_score()`](https://diana-k-w.github.io/smarvuspkg/reference/reverse_score.md)
   : Reverse-score survey items
 - [`round0()`](https://diana-k-w.github.io/smarvuspkg/reference/round0.md)
