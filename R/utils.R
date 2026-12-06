@@ -165,6 +165,28 @@ move_after <- function(data, new, after) {
   data[cols]
 }
 
+#' Move columns to the front of the data
+#'
+#'Puts the chosen columns first, in the order you give them, and keeps all other columns in their original order.
+#'
+#' @param data A data frame.
+#' @param cols Names of the columns to move, as a character vector.
+#'
+#' @returns The data frame with the chosen columns first.
+#' @export
+#'
+#' @examples
+#' df <- data.frame(q1 = 1:2, q2 = 3:4, score = 5:6)
+#' move_to_front(df, "score")
+move_to_front <- function(data, cols){
+  if (!all(cols %in% names(data))) {
+    stop("Some colums were not found in data.")
+  }
+
+  rest <- setdiff(names(data), cols)
+  data[c(cols, rest)]
+}
+
 #' Calculates the mean of the chosen questions, for each participant
 #'
 #' @details
@@ -190,5 +212,30 @@ compute_mean <- function(data, items, name) {
     data[[item]] <- suppressWarnings(as.numeric(data[[item]]))
   }
   data[[name]] <- rowMeans(data[items], na.rm = TRUE)
+  data
+}
+
+#' Rename columns
+#'
+#' Renames the columns named in a lookup and leaves all other columns as they are.
+#'
+#' @param data A data frame.
+#' @param lookup A named character vector. Each name is an existing column name, and each value is the new name for it.
+#'
+#' @returns The data frame with the chosen columns renamed. A warning is given for any name in the lookup that is not a column of the data.
+#' @export
+#'
+#' @examples
+#' df <- data.frame(q1 = 1:2, q2 = 3:4, q3 = 5:6)
+#' rename_columns(df, c(q1 = "anxiety_1", q2 = "anxiety_3"))
+rename_columns <- function(data, lookup) {
+  unknown <- setdiff(names(lookup), names(data))
+  if (length(unknown) > 0) {
+    warning("These columns were not found: ", paste(unknown, collapse = ", "))
+  }
+
+  pos <- match(names(data), names(lookup))
+  has_new <- !is.na(pos)
+  names(data)[has_new] <- unname(lookup[pos[has_new]])
   data
 }
