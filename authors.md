@@ -3,9 +3,9 @@
 ## Authors
 
 - **Jenny Terry**. Author, maintainer.
-  [](https://orcid.org/0000-0002-7523-5539)
+  [](https://orcid.org/0000-0002-6843-7116)
 
-- **Diana Kablukova**. Author. [](https://orcid.org/0000-0000-0000-000X)
+- **Diana Kablukova**. Author.
 
 ## Citation
 

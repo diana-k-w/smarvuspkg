@@ -13,12 +13,11 @@ Useful links:
 ## Author
 
 **Maintainer**: Jenny Terry <Jenny.Terry@sussex.ac.uk>
-([ORCID](https://orcid.org/0000-0002-7523-5539))
+([ORCID](https://orcid.org/0000-0002-6843-7116))
 
 Authors:
 
 - Jenny Terry <Jenny.Terry@sussex.ac.uk>
-  ([ORCID](https://orcid.org/0000-0002-7523-5539))
+  ([ORCID](https://orcid.org/0000-0002-6843-7116))
 
 - Diana Kablukova <dianakab05@gmail.com>
-  ([ORCID](https://orcid.org/0000-0000-0000-000X))
