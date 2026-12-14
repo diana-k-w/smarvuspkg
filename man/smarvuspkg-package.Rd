@@ -17,12 +17,12 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Jenny Terry \email{Jenny.Terry@sussex.ac.uk} (\href{https://orcid.org/0000-0002-7523-5539}{ORCID})
+\strong{Maintainer}: Jenny Terry \email{Jenny.Terry@sussex.ac.uk} (\href{https://orcid.org/0000-0002-6843-7116}{ORCID})
 
 Authors:
 \itemize{
-  \item Jenny Terry \email{Jenny.Terry@sussex.ac.uk} (\href{https://orcid.org/0000-0002-7523-5539}{ORCID})
-  \item Diana Kablukova \email{dianakab05@gmail.com} (\href{https://orcid.org/0000-0000-0000-000X}{ORCID})
+  \item Jenny Terry \email{Jenny.Terry@sussex.ac.uk} (\href{https://orcid.org/0000-0002-6843-7116}{ORCID})
+  \item Diana Kablukova \email{dianakab05@gmail.com}
 }
 
 }

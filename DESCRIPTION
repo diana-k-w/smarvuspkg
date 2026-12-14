@@ -7,12 +7,11 @@ Authors@R: c(
            family = "Terry",
            role = c("aut", "cre"),
            email = "Jenny.Terry@sussex.ac.uk",
-           comment = c(ORCID = "0000-0002-7523-5539")),
+           comment = c(ORCID = "0000-0002-6843-7116")),
     person(given = "Diana",
            family = "Kablukova",
            role = c("aut"),
-           email = "dianakab05@gmail.com",
-           comment = c(ORCID = "0000-0000-0000-000X")))
+           email = "dianakab05@gmail.com"))
 Description: Provides easy access to the SMARVUS dataset within R for use in research and teaching.
 License: CC BY 4.0
 Config/roxygen2/version: 8.1.0
@@ -35,5 +34,5 @@ Suggests:
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
 VignetteBuilder: knitr
-URL: https://github.com/diana-k-w/smarvuspkg
+URL: https://diana-k-w.github.io/smarvuspkg/, https://github.com/diana-k-w/smarvuspkg
 BugReports: https://github.com/diana-k-w/smarvuspkg/issues
