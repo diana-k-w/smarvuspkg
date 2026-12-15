@@ -82,6 +82,8 @@
   : Data from an International Multi-Centre Study of Statistics and
   Mathematics Anxieties and Related Variables in University Students
   (SMARVUS).
+- [`smarvus_codebook`](https://diana-k-w.github.io/smarvuspkg/reference/smarvus_codebook.md)
+  : Codebook for the SMARVUS data
 - [`summarize_by_group()`](https://diana-k-w.github.io/smarvuspkg/reference/summarize_by_group.md)
   : Summarize a variable by group
 - [`summarize_data()`](https://diana-k-w.github.io/smarvuspkg/reference/summarize_data.md)

@@ -6,6 +6,8 @@ The goal of smarvuspkg is for use in teaching and research.
 
 Useful links:
 
+- <https://diana-k-w.github.io/smarvuspkg/>
+
 - <https://github.com/diana-k-w/smarvuspkg>
 
 - Report bugs at <https://github.com/diana-k-w/smarvuspkg/issues>
