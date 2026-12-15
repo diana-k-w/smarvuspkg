@@ -65,3 +65,42 @@ smarvus |>
   theme_apa()
 ```
 
+## The Codebook
+
+`smarvus_codebook` describes every column of `smarvus`, with one row per column. It holds the question text, the scale and subscale each question belongs to, whether it is reverse scored, and a descriptive name for the question columns.
+
+```{r}
+dim(smarvus_codebook)
+
+questions <- smarvus_codebook[!is.na(smarvus_codebook$new_name), ]
+head(questions[c("variable_label", "new_name", "sub_scale")])
+```
+
+Looking up a column
+
+```{r}
+smarvus_codebook[smarvus_codebook$variable_label == "Q7.1_1",
+                 c("variable_label", "new_name", "description_question_item")]
+```
+
+Using descriptive names
+
+```{r}
+lookup <- setNames(smarvus_codebook$new_name, smarvus_codebook$variable_label)
+lookup <- lookup[!is.na(lookup)]
+
+renamed <- rename_columns(smarvus, lookup)
+grep("^stars_\\d", names(renamed), value = TRUE)
+```
+
+Finding the items of a subscale
+
+```{r, eval = FALSE}
+items <- smarvus_codebook$variable_label[
+  smarvus_codebook$measurement_scale == "STARS" &
+    smarvus_codebook$sub_scale == "Test"
+]
+
+scored <- compute_mean(smarvus, items, "stars_test_anxiety")
+```
+
