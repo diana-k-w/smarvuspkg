@@ -117,6 +117,62 @@ deciding how to handle them.</p>
 <p><img src="smarvuspkg_files/figure-html/unnamed-chunk-4-1.png" class="r-plt" alt="" width="700"></p>
 </div>
 </div>
+<div class="section level2">
+<h2 id="the-codebook">The Codebook<a class="anchor" aria-label="anchor" href="#the-codebook"></a>
+</h2>
+<p><code>smarvus_codebook</code> describes every column of
+<code>smarvus</code>, with one row per column. It holds the question
+text, the scale and subscale each question belongs to, whether it is
+reverse scored, and a descriptive name for the question columns.</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">smarvus_codebook</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 787  12</span></span>
+<span></span>
+<span><span class="va">questions</span> <span class="op">&lt;-</span> <span class="va">smarvus_codebook</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">smarvus_codebook</span><span class="op">$</span><span class="va">new_name</span><span class="op">)</span>, <span class="op">]</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">questions</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"variable_label"</span>, <span class="st">"new_name"</span>, <span class="st">"sub_scale"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="co">#&gt;    variable_label                      new_name       sub_scale</span></span>
+<span><span class="co">#&gt; 31         Q7.1_1      stars_01_test_study_exam            Test</span></span>
+<span><span class="co">#&gt; 32         Q7.1_2 stars_02_interp_journal_table  Interpretation</span></span>
+<span><span class="co">#&gt; 33         Q7.1_3     stars_03_help_ask_teacher Asking for Help</span></span>
+<span><span class="co">#&gt; 34         Q7.1_4      stars_04_test_coursework            Test</span></span>
+<span><span class="co">#&gt; 35         Q7.1_5 stars_05_interp_data_decision  Interpretation</span></span>
+<span><span class="co">#&gt; 36         Q7.1_6  stars_06_interp_read_article  Interpretation</span></span></code></pre></div>
+<p>Looking up a column</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">smarvus_codebook</span><span class="op">[</span><span class="va">smarvus_codebook</span><span class="op">$</span><span class="va">variable_label</span> <span class="op">==</span> <span class="st">"Q7.1_1"</span>,</span>
+<span>                 <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"variable_label"</span>, <span class="st">"new_name"</span>, <span class="st">"description_question_item"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt;    variable_label                 new_name</span></span>
+<span><span class="co">#&gt; 31         Q7.1_1 stars_01_test_study_exam</span></span>
+<span><span class="co">#&gt;                              description_question_item</span></span>
+<span><span class="co">#&gt; 31 Studying for an examination in a statistics course.</span></span></code></pre></div>
+<p>Using descriptive names</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">lookup</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/setNames.html" class="external-link">setNames</a></span><span class="op">(</span><span class="va">smarvus_codebook</span><span class="op">$</span><span class="va">new_name</span>, <span class="va">smarvus_codebook</span><span class="op">$</span><span class="va">variable_label</span><span class="op">)</span></span>
+<span><span class="va">lookup</span> <span class="op">&lt;-</span> <span class="va">lookup</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">lookup</span><span class="op">)</span><span class="op">]</span></span>
+<span></span>
+<span><span class="va">renamed</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rename_columns.html">rename_columns</a></span><span class="op">(</span><span class="va">smarvus</span>, <span class="va">lookup</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grep</a></span><span class="op">(</span><span class="st">"^stars_\\d"</span>, <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">renamed</span><span class="op">)</span>, value <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="co">#&gt;  [1] "stars_01_test_study_exam"         "stars_02_interp_journal_table"   </span></span>
+<span><span class="co">#&gt;  [3] "stars_03_help_ask_teacher"        "stars_04_test_coursework"        </span></span>
+<span><span class="co">#&gt;  [5] "stars_05_interp_data_decision"    "stars_06_interp_read_article"    </span></span>
+<span><span class="co">#&gt;  [7] "stars_07_interp_choose_analysis"  "stars_08_test_take_exam"         </span></span>
+<span><span class="co">#&gt;  [9] "stars_09_interp_car_advert"       "stars_10_test_enter_test_room"   </span></span>
+<span><span class="co">#&gt; [11] "stars_11_interp_p_value"          "stars_12_interp_data_entry"      </span></span>
+<span><span class="co">#&gt; [13] "stars_13_test_different_answer"   "stars_14_interp_null_hypothesis" </span></span>
+<span><span class="co">#&gt; [15] "stars_15_test_wake_test_day"      "stars_16_help_ask_teacher_output"</span></span>
+<span><span class="co">#&gt; [17] "stars_17_interp_lottery_odds"     "stars_18_interp_watch_output"    </span></span>
+<span><span class="co">#&gt; [19] "stars_19_help_ask_lab_output"     "stars_20_interp_abstract"        </span></span>
+<span><span class="co">#&gt; [21] "stars_21_test_enrol_course"       "stars_22_test_review_marked_exam"</span></span>
+<span><span class="co">#&gt; [23] "stars_23_help_ask_student_output"</span></span></code></pre></div>
+<p>Finding the items of a subscale</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">items</span> <span class="op">&lt;-</span> <span class="va">smarvus_codebook</span><span class="op">$</span><span class="va">variable_label</span><span class="op">[</span></span>
+<span>  <span class="va">smarvus_codebook</span><span class="op">$</span><span class="va">measurement_scale</span> <span class="op">==</span> <span class="st">"STARS"</span> <span class="op">&amp;</span></span>
+<span>    <span class="va">smarvus_codebook</span><span class="op">$</span><span class="va">sub_scale</span> <span class="op">==</span> <span class="st">"Test"</span></span>
+<span><span class="op">]</span></span>
+<span></span>
+<span><span class="va">scored</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/compute_mean.html">compute_mean</a></span><span class="op">(</span><span class="va">smarvus</span>, <span class="va">items</span>, <span class="st">"stars_test_anxiety"</span><span class="op">)</span></span></code></pre></div>
+</div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
 </div>
