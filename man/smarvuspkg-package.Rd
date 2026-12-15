@@ -11,6 +11,7 @@ The goal of smarvuspkg is for use in teaching and research.
 \seealso{
 Useful links:
 \itemize{
+  \item \url{https://diana-k-w.github.io/smarvuspkg/}
   \item \url{https://github.com/diana-k-w/smarvuspkg}
   \item Report bugs at \url{https://github.com/diana-k-w/smarvuspkg/issues}
 }

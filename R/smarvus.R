@@ -794,3 +794,25 @@
 #' }
 #' @source \url{https://osf.io/374vn/files/3482g}
 "smarvus"
+
+#' Codebook for the SMARVUS data
+#'
+#' Describes every column of `smarvus`: the question, its scale and subscale,
+#' whether it is reverse scored, and a descriptive name for the item columns.
+#'
+#' @format A data frame with 787 rows, one per column of `smarvus`:
+#' \describe{
+#'   \item{variable_label}{Column name in smarvus}
+#'   \item{new_name}{Descriptive name for the question columns, NA for others}
+#'   \item{master_survey_q_no}{Question number in the master survey}
+#'   \item{data_type}{Type of data}
+#'   \item{measurement_scale}{The scale the question belongs to}
+#'   \item{sub_scale}{The subscale the question belongs to}
+#'   \item{reverse_scored}{Whether the question is reverse scored}
+#'   \item{description_question_item}{The question text}
+#'   \item{response_options_post_processing}{Response options after processing}
+#'   \item{modification_notes}{Notes on modifications}
+#'   \item{data_processing_notes}{Notes on data processing}
+#'   \item{other_notes}{Other notes}
+#' }
+"smarvus_codebook"
